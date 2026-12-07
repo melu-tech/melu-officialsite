@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark light" />
+<meta name="color-scheme" content="dark" />
 <meta name="description" content="日本のボカロP／音楽プロデューサー、Me𝄞U。2026年より活動を開始。楽曲やMVを一貫して企画・制作。「日常の陰にあたたかな灯を」をテーマに、音楽を制作している。" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="MELU Official Site" />
@@ -25,36 +25,21 @@
 <title>Me𝄞U — ボカロP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#0b0b0b;
-    --bg2:#131313;
-    --card:#171717;
-    --card2:#1e1e1e;
-    --ink:#f4f4f2;
-    --ink2:#a9a9a9;
-    --ink3:#767676;
+    --bg:#060606;
+    --bg2:#101010;
+    --card:#141414;
+    --card2:#1a1a1a;
+    --ink:#f7f7f4;
+    --ink2:#b5b5b2;
+    --ink3:#7d7d7d;
     --accent:#ffffff;
-    --accent-ink:#0b0b0b;
+    --accent-ink:#060606;
     --line:rgba(255,255,255,.16);
     --radius:20px;
     color-scheme:dark;
-  }
-  @media (prefers-color-scheme: light){
-    :root{
-      --bg:#f4f4f2;
-      --bg2:#ececea;
-      --card:#ffffff;
-      --card2:#f0f0ee;
-      --ink:#111111;
-      --ink2:#55554f;
-      --ink3:#83837c;
-      --accent:#111111;
-      --accent-ink:#ffffff;
-      --line:rgba(0,0,0,.15);
-      color-scheme:light;
-    }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -72,11 +57,12 @@
   .topbar-inner{max-width:1120px;margin:0 auto;background:color-mix(in srgb, var(--card) 88%, transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:10px 10px 10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.02em}
   .brand small{display:block;font-size:.62rem;letter-spacing:.22em;color:var(--ink2);font-weight:700;line-height:1.2}
-  .brand-logo{width:44px;height:44px;object-fit:cover;border-radius:50%;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.35);display:block;flex:0 0 auto}
+  .brand-badge{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;box-sizing:border-box}
+  .brand-logo{width:32px;height:32px;display:block;border-radius:50%;object-fit:cover}
   .logo-picture{display:contents}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .hero-logo-img{width:min(520px,100%);height:auto;display:block;margin:14px 0 2px;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.35);object-fit:cover}
-  .foot-logo{width:34px;height:34px;object-fit:cover;display:block;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .hero-logo-img{width:min(440px,100%);height:auto;display:block;margin:14px 0 2px}
+  .foot-logo{width:40px;height:40px;display:block;object-fit:cover}
   .navlinks{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
   .navlinks a{text-decoration:none;font-size:.82rem;font-weight:700;padding:8px 12px;border-radius:999px;color:var(--ink2)}
   .navlinks a:hover{background:var(--ink);color:var(--bg)}
@@ -93,8 +79,8 @@
   .kicker i{width:7px;height:7px;border-radius:50%;background:var(--bg);display:block;opacity:.55}
   h1.melu{font-family:"Shippori Mincho B1",serif;font-size:clamp(4.2rem,11vw,7.4rem);line-height:.95;margin:18px 0 2px;font-weight:800;letter-spacing:.06em}
   h1.melu span{opacity:.38}
-  .hero-intro{font-size:1rem;line-height:1.95;margin:22px 0 0;max-width:34em;position:relative;z-index:1;color:var(--ink)}
-  .hero-theme{font-family:"Shippori Mincho B1",serif;font-size:clamp(1.2rem,2.5vw,1.5rem);line-height:1.8;font-weight:700;margin:18px 0 0;max-width:34em;position:relative;z-index:1}
+  .hero-intro{font-size:1.14rem;line-height:1.8;margin:22px 0 0;max-width:34em;position:relative;z-index:1;color:var(--ink)}
+  .hero-theme{font-family:"Shippori Mincho B1",serif;font-size:clamp(1.38rem,2.8vw,1.72rem);line-height:1.65;font-weight:700;margin:18px 0 0;max-width:34em;position:relative;z-index:1}
   .hero-theme em{font-style:normal}
   .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;position:relative;z-index:1}
   .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;font-size:.9rem;padding:12px 18px;border-radius:999px;border:1px solid var(--line)}
@@ -304,7 +290,7 @@
   .video-watch{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:var(--ink);color:var(--bg);font-weight:900;font-size:.92rem;text-decoration:none;padding:12px 18px}
   .video-note{font-size:.8rem;color:var(--ink2);margin:10px 0 0}
   .hero{padding-bottom:8px}
-  .hero-theme{margin-top:10px}
+  .hero-theme{margin-top:6px}
 
   /* works list */
   .works-list{border-top:2px solid var(--ink)}
@@ -333,10 +319,96 @@
   .about-artwork figcaption{font-size:.72rem;letter-spacing:.22em;font-weight:900;color:var(--ink3);text-align:center;margin-top:12px}
 
   /* logo safeguard — never squash or stretch the logo; keep its original proportions */
-  .brand-logo{width:44px;height:44px;object-fit:cover;border-radius:50%;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.35)} .foot-logo{width:34px;height:34px;object-fit:cover;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-  .foot-logo{height:34px}
-  .hero-logo-img{height:auto;object-fit:cover;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  .brand-logo{width:32px;height:32px;border-radius:50%;object-fit:cover}
+  .foot-logo{width:40px;height:40px;object-fit:cover}
+  .hero-logo-img{height:auto;object-fit:contain}
   .about-artwork img{height:auto;object-fit:contain}
+
+  /* hero artwork — kept small and set into the layout, not pasted on top:
+     the logo stands on a 2px plinth rule with a caption beneath it, and the
+     intro copy bottom-aligns to that same baseline, so image and text share
+     one ground line instead of the square floating beside the copy. */
+  .hero{padding:26px 0 0}
+  .hero-layout{display:grid;grid-template-columns:minmax(230px,288px) 1fr;gap:clamp(18px,3vw,36px);align-items:end}
+  .hero-media{margin:0;line-height:0}
+  .hero-logo-img{width:100%;height:auto;margin:0;object-fit:cover;aspect-ratio:1/1}
+  .hero-cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:2px;font-size:.7rem;letter-spacing:.22em;font-weight:900;color:var(--ink3);line-height:1.4}
+  .hero-cap .cap-name{font-family:"Shippori Mincho B1",serif;font-size:.88rem;letter-spacing:.14em;color:var(--ink)}
+  .hero-copy{display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 2px}
+  .hero-copy .hero-intro{margin-top:0}
+  @media(max-width:860px){
+    .hero-layout{grid-template-columns:1fr;gap:0;align-items:start}
+    .hero-media{max-width:232px}
+    .hero-copy{padding:14px 0 4px}
+  }
+  .about-layout{align-items:stretch}
+  .about-artwork img{border:none}
+  .about-artwork figcaption{text-align:left}
+  .foot-logo{border-radius:50%}
+
+  /* text wordmark — header and hero use type, not the logo image */
+  .brand-word{font-family:"Italiana","Shippori Mincho B1",serif;font-size:1.55rem;font-weight:400;letter-spacing:.05em;line-height:1;color:var(--ink);white-space:nowrap}
+  .hero-media{line-height:1.2}
+  .hero-wordmark{font-family:"Italiana","Shippori Mincho B1",serif;font-size:clamp(3.1rem,6.5vw,4.4rem);font-weight:400;letter-spacing:.04em;line-height:1.15;margin:0 0 8px;color:var(--ink);white-space:nowrap}
+
+  /* no divider line directly under the hero intro text */
+  #video .panel{border-top:none}
+
+  /* scale up — header & intro a touch larger */
+  .topbar-inner{padding:16px 28px}
+  .brand-word{font-size:2rem}
+  .navlinks{gap:6px}
+  .navlinks a{font-size:.95rem;padding:10px 14px}
+  .hero{padding:38px 0 14px}
+  .hero-layout{grid-template-columns:minmax(300px,380px) 1fr;gap:clamp(24px,4vw,44px)}
+  .hero-wordmark{font-size:clamp(3.9rem,8.5vw,5.6rem);margin:0 0 10px}
+  .hero-cap{font-size:.78rem;padding-top:4px}
+  .hero-cap .cap-name{font-size:1rem}
+  .hero-intro{font-size:1.32rem;line-height:1.78}
+  .hero-theme{font-size:clamp(1.65rem,3.4vw,2.05rem);line-height:1.6;margin-top:10px}
+  @media(max-width:860px){
+    .hero-layout{grid-template-columns:1fr;gap:0;align-items:start}
+    .hero-media{max-width:300px}
+    .hero-copy{padding:18px 0 6px}
+  }
+  @media(max-width:640px){
+    .topbar-inner{padding:13px 16px}
+    .brand-word{font-size:1.72rem}
+    .navlinks a{font-size:.86rem;padding:8px 10px}
+    .hero-wordmark{font-size:clamp(3.4rem,14vw,4.2rem)}
+    .hero-intro{font-size:1.18rem}
+    .hero-theme{font-size:1.52rem}
+  }
+
+  /* name glow — the Me𝄞U wordmark shines yellow on the black ground,
+     echoing the yellow crescent moon in the logo artwork */
+  .brand-word{
+    color:#ffe14d;
+    text-shadow:0 0 5px rgba(255,225,77,.9),0 0 14px rgba(255,196,0,.55),0 0 30px rgba(255,180,0,.30);
+  }
+  .hero-wordmark{
+    color:#ffe14d;
+    text-shadow:0 0 6px rgba(255,225,77,.95),0 0 20px rgba(255,196,0,.6),0 0 48px rgba(255,180,0,.38),0 0 96px rgba(255,170,0,.22);
+    animation:melu-glow 3.6s ease-in-out infinite;
+  }
+  @keyframes melu-glow{
+    0%,100%{text-shadow:0 0 6px rgba(255,225,77,.95),0 0 20px rgba(255,196,0,.6),0 0 48px rgba(255,180,0,.38),0 0 96px rgba(255,170,0,.22)}
+    50%{text-shadow:0 0 8px rgba(255,232,110,1),0 0 28px rgba(255,205,20,.78),0 0 64px rgba(255,185,0,.5),0 0 120px rgba(255,170,0,.3)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-wordmark{animation:none}
+  }
+
+  /* soft white glow — white lettering glows gently too, kept faint so the
+     text stays easy to read: a whisper of halo on body copy, a touch more
+     on the white headings and titles. Dark text on white chips/badges is
+     unaffected (a white shadow on a white ground is invisible). */
+  body{text-shadow:0 0 7px rgba(255,255,255,.15)}
+  .hero-intro,.hero-theme,.sec-top h2,.track-body h3,.about-lead,.quote-box p,
+  .stat b,.work-row .w-main b,.video-meta b,.video-item b,.video-caption b,
+  .link-card .plat,.goal-banner p,.t-item .when,.now-card b{
+    text-shadow:0 0 10px rgba(255,255,255,.30),0 0 28px rgba(255,255,255,.13);
+  }
 </style>
 </head>
 <body>
@@ -344,7 +416,7 @@
 <div class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#top" aria-label="Me𝄞U トップへ">
-      <picture class="logo-picture"><source media="(prefers-color-scheme: dark)" srcset="assets/logo-full.jpg" /><img class="brand-logo" src="assets/logo-full.jpg" alt="Me𝄞U" width="1206" height="1206" /></picture>
+      <span class="brand-word">Me𝄞U</span>
     </a>
     <nav class="navlinks" aria-label="メインナビゲーション">
       <a href="#video">VIDEO</a>
@@ -359,11 +431,15 @@
 <div class="wrap" id="top">
 
 <header class="hero" aria-label="Me𝄞U 紹介">
-  <div class="hero-copy">
-    <picture class="logo-picture"><source media="(prefers-color-scheme: dark)" srcset="assets/logo-full.jpg" /><img class="hero-logo-img" src="assets/logo-full.jpg" alt="Me𝄞U" width="1206" height="1206" /></picture>
-    <h1 class="sr-only">Me𝄞U</h1>
-    <p class="hero-intro">日本のボカロP／音楽プロデューサー。2026年より活動を開始。楽曲やMVを一貫して企画・制作。</p>
-    <p class="hero-theme">「日常の陰にあたたかな灯を」をテーマに、音楽を制作している。</p>
+  <div class="hero-layout">
+    <figure class="hero-media">
+      <p class="hero-wordmark" aria-hidden="true">Me𝄞U</p>
+    </figure>
+    <div class="hero-copy">
+      <h1 class="sr-only">Me𝄞U</h1>
+      <p class="hero-intro">日本のボカロP／音楽プロデューサー。2026年より活動を開始。楽曲やMVを一貫して企画・制作。</p>
+      <p class="hero-theme">「日常の陰にあたたかな灯を」をテーマに、音楽を制作している。</p>
+    </div>
   </div>
 </header>
 
@@ -454,13 +530,12 @@
     <div class="sec-top">
       <div>
         <div class="sec-label">04 — About</div>
-        <h2>ABOUT<span class="jp-sub">Me𝄞Uについて</span></h2>
+        <h2>ABOUT</h2>
       </div>
     </div>
     <div class="about-layout">
       <figure class="about-artwork">
         <img src="assets/logo-full.jpg" alt="Me𝄞U ロゴ完成版 — 白と濃いグレーを斜めに分けた背景に、黒いMとe、ト音記号、黄色い三日月のU" width="1206" height="1206" />
-        <figcaption>LOGO</figcaption>
       </figure>
       <div>
         <p class="about-lead">現実は思った以上に明るくない。失敗、恐怖、不安と向き合う毎日、そんな日常を送る人々に寄り添い、共感し、僅かな希望を見つけ、一緒に歩んでいける、そんな音楽を自身の経験や感性を頼りに、音楽を作ります。</p>
@@ -520,7 +595,7 @@
 
 <footer>
   <div class="wrap">
-    <span class="foot-brand"><picture class="logo-picture"><source media="(prefers-color-scheme: dark)" srcset="assets/logo-full.jpg" /><img class="foot-logo" src="assets/logo-full.jpg" alt="Me𝄞U" width="1206" height="1206" loading="lazy" /></picture></span>
+    <span class="foot-brand brand-word">Me𝄞U</span>
     <p class="fine">Me𝄞U — ボカロP アーティストページ</p>
   </div>
 </footer>
