@@ -506,11 +506,11 @@
     from{opacity:.25;transform:translateY(18px)}
     to{opacity:1;transform:none}
   }
-  /* the cascade only arms once the opening driver adds .page-in to
-     <html> (as the split fields begin to part), so the rise-in stays
-     in step with the opening however long loading takes; delays are
-     counted from that moment. Without scripting the class never
-     arrives and the page simply shows, fully readable. */
+  /* the cascade only arms once the small trigger script adds
+     .page-in to <html> as the split fields begin to part on the
+     opening's fixed schedule; delays are counted from that moment.
+     Without scripting the class never arrives and the page simply
+     shows, fully readable. */
   @media (prefers-reduced-motion: no-preference){
     html.page-in .topbar,html.page-in .hero-media,html.page-in .hero-intro,html.page-in .hero-theme,html.page-in .hero-intro-en,html.page-in .hero-theme-en,
     html.page-in #video .sec-top,html.page-in #video .video-main,
@@ -586,17 +586,26 @@
      pixels and proportions) sits big in the centre and never moves.
      After a short hold, the two background fields slide away with
      their margins included — the white field to the upper right, the
-     dark field to the lower left — while the name stays exactly
-     where it is and fades out in place over the same stretch, and
-     the page opens underneath. Each background field is a
+     dark field to the lower left — and not at an arbitrary diagonal:
+     each slide runs exactly parallel to the artwork's own diagonal
+     seam, whose slope is 0.78 horizontal per 1 vertical (measured
+     on the artwork itself: the seam crosses the top edge at 92.18%
+     and the bottom edge at 14.33% of the square, so the line sits
+     3.26% of the stage width to the right of centre — the fields'
+     clip points below are that exact line extrapolated across the
+     oversized field, not a centred 89%/11% line with a nudge).
+     Both translation axes are declared in the same unit
+     (vmax) with that 0.78 : 1 ratio, so the fields stream along the
+     seam's own angle on any screen shape, while the name stays
+     exactly where it is and fades out in place over the same
+     stretch, and the page opens underneath. Each background field is a
      screen-sized window (so its edges sweep across and vacate the
      screen as it moves) holding an oversized square clipped to its
      side of the same diagonal line, which keeps the seam aligned
-     with the artwork's seam at any screen size. The fixed schedule
-     below is the no-script fallback: with scripting, the driver at
-     the end of the body takes these animations over and re-times
-     them so the fade-out completes the moment the page finishes
-     loading, and starts the entrance cascade as the fields part. */
+     with the artwork's seam at any screen size. The animations run
+     on the fixed schedule declared below, exactly as written; the
+     small script at the end of the body only starts the entrance
+     cascade as the fields part, and never re-times the opening. */
   .intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:none;animation:intro-hide 1.85s ease forwards}
   .intro-bgwrap{position:absolute;inset:0;overflow:hidden;will-change:transform,opacity}
   /* the split fields fade out on the same curve as the name
@@ -610,24 +619,32 @@
      the page while the halves part; the fields are oversized and
      centred, so only the seam is ever on screen to be softened */
   .intro-bg{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;filter:blur(1.1px)}
-  .intro-bg--light{background:#ffffff;clip-path:polygon(0 0,calc(89% + min(2.55vmin,19.9px)) 0,calc(11% + min(2.55vmin,19.9px)) 100%,0 100%)}
-  /* the dark field overlaps the seam by a hair (its edge sits a
-     fraction past the light field's edge) so sub-pixel rendering
-     can never open a bright hairline gap along the cut */
-  .intro-bg--dark{background:#4c4c4c;clip-path:polygon(calc(89% + min(2.1vmin,16.4px)) 0,100% 0,100% 100%,calc(11% + min(2.1vmin,16.4px)) 100%)}
+  /* the seam points are the artwork's measured diagonal (top
+     92.18% / bottom 14.33% of the stage square, centre offset
+     +3.26% of the stage width) extrapolated to this 220vmax field:
+     88.93% / 11.08% plus 0.0326 × the stage size (min(92vmin,720px),
+     written as min(3vmin,23.4px)). The old 89%/11% points with a
+     capped px nudge under-shifted the line — by ~7px at the 720px
+     stage on PC — so the split visibly cut across the lettering
+     instead of running along the logo's own diagonal. */
+  .intro-bg--light{background:#ffffff;clip-path:polygon(0 0,calc(88.93% + min(3vmin,23.4px)) 0,calc(11.08% + min(3vmin,23.4px)) 100%,0 100%)}
+  /* the dark field overlaps the seam by a hair (its edge sits 1px
+     past the light field's edge) so sub-pixel rendering can never
+     open a bright hairline gap along the cut */
+  .intro-bg--dark{background:#4c4c4c;clip-path:polygon(calc(88.93% + min(3vmin,23.4px) - 1px) 0,100% 0,100% 100%,calc(11.08% + min(3vmin,23.4px) - 1px) 100%)}
   .intro-stage{position:relative;width:min(92vmin,720px);aspect-ratio:1/1}
   .intro-name{width:100%;height:100%;display:block;animation:intro-name-fade 1.6s ease forwards}
   @keyframes intro-slide-light{
     0%{transform:translate(0,0)}
     30%{transform:translate(0,0)}
-    86%{transform:translate(64vw,-51vh)}
-    100%{transform:translate(70vw,-56vh)}
+    86%{transform:translate(42.8vmax,-55vmax)}
+    100%{transform:translate(46.7vmax,-60vmax)}
   }
   @keyframes intro-slide-dark{
     0%{transform:translate(0,0)}
     30%{transform:translate(0,0)}
-    86%{transform:translate(-64vw,51vh)}
-    100%{transform:translate(-70vw,56vh)}
+    86%{transform:translate(-42.8vmax,55vmax)}
+    100%{transform:translate(-46.7vmax,60vmax)}
   }
   @keyframes intro-field-fade{
     0%{opacity:1}
@@ -649,6 +666,40 @@
     .intro{display:none}
   }
 
+  /* hero — name and intro only, exactly as before: the wordmark
+     (still up to 10rem) takes its own full-width line and the
+     introduction sits directly beneath it at a natural reading
+     width. No artwork in the hero — the logo image lives only in
+     ABOUT, as settled. */
+
+  /* hero type scale — PC only: with the hero carried by the name
+     and the intro copy alone, the copy is set substantially larger
+     on wide screens and allowed a wider measure, so the text block
+     itself fills the width under the wordmark instead of leaving
+     the right side empty black. The theme line scales up with it,
+     and the English lines follow at a matching step. Below 861px
+     nothing changes — the phone balance stays exactly as it was. */
+  @media(min-width:861px){
+    .hero-copy{max-width:none}
+    .hero-intro{font-size:1.62rem;line-height:1.85;max-width:38em}
+    .hero-theme{font-size:clamp(2.1rem,3.6vw,2.6rem);line-height:1.6;margin-top:16px;max-width:32em}
+    .hero-intro-en{font-size:1.22rem;line-height:1.75;margin-top:26px;max-width:44em}
+    .hero-theme-en{font-size:1.5rem;line-height:1.6;margin-top:10px;max-width:40em}
+  }
+
+  /* about — close the black gap between the logo artwork and the
+     copy, and set the copy a step larger: the artwork column used
+     to take a .92fr share (~486px on PC) while the image itself is
+     capped at 330px, leaving a wide band of empty black between
+     the picture and the text. The column now hugs the image at
+     330px, the gap is trimmed, and the lead copy goes from 1rem
+     to 1.14rem (the English paragraph follows via its inline size). */
+  .about-layout{grid-template-columns:minmax(0,330px) 1fr;gap:clamp(18px,2.5vw,28px)}
+  .about-lead{font-size:1.14rem}
+  @media(max-width:820px){
+    .about-layout{grid-template-columns:1fr}
+  }
+
 </style>
 </head>
 <body>
@@ -660,11 +711,9 @@
      the same split), the name sits big in the centre and does not
      move; the two background fields then slide away up-right and
      down-left while the name fades out in place and the page opens
-     underneath. The animations are declared in CSS (which is also
-     the no-script fallback schedule), but the driver script at the
-     end of the body re-times them so the fade-out ends exactly when
-     the page finishes loading; removed from view entirely for
-     reduced motion. -->
+     underneath. The animations are declared in CSS and play on
+     that fixed schedule as written; removed from view entirely
+     for reduced motion. -->
 <div class="intro" aria-hidden="true">
   <div class="intro-bgwrap intro-bgwrap--light"><div class="intro-bg intro-bg--light"></div></div>
   <div class="intro-bgwrap intro-bgwrap--dark"><div class="intro-bg intro-bg--dark"></div></div>
@@ -801,7 +850,7 @@
       </figure>
       <div>
         <p class="about-lead">現実は思った以上に明るくない。失敗、恐怖、不安と向き合う毎日、そんな日常を送る人々に寄り添い、共感し、僅かな希望を見つけ、一緒に歩んでいける、そんな音楽を自身の経験や感性を頼りに、音楽を作ります。</p>
-        <p class="about-text" lang="en" style="font-size:.86rem">Reality is not as bright as we might hope. Every day, people live facing failure, fear, and anxiety. Drawing on my own experiences and sensibilities, I create music that stays close to those living such days, empathizes with them, finds a small glimmer of hope, and walks alongside them.</p>
+        <p class="about-text" lang="en" style="font-size:.95rem">Reality is not as bright as we might hope. Every day, people live facing failure, fear, and anxiety. Drawing on my own experiences and sensibilities, I create music that stays close to those living such days, empathizes with them, finds a small glimmer of hope, and walks alongside them.</p>
       </div>
     </div>
   </div>
@@ -863,84 +912,20 @@
 </footer>
 
 <script>
-/* opening sync — the intro animations are declared in CSS on a fixed
-   1.85s schedule; this driver takes them over and steps them by hand
-   so the fade-out ends the moment the page finishes loading. The
-   timeline advances in real time, but if loading is still going it
-   parks just before the end (the split fields ~93% dissolved, a
-   faint ghost), and once window load fires it runs the remaining
-   stretch so the fade completes right there. A minimum run time
-   keeps the logo from flashing past on a fast connection, and a
-   hard fallback finishes the opening even if load never fires.
-   As the fields begin to part it adds .page-in to <html>, which is
-   what arms the entrance cascade, so the page's rise-in stays in
-   step with the opening at any connection speed. If scripting or
-   the Animations API is unavailable, the CSS schedule simply plays
-   as declared and the page shows without the cascade. */
+/* entrance trigger — the opening plays exactly on the fixed CSS
+   schedule declared above (name fade 1.6s, background fields 1.85s)
+   and is never re-timed or held for loading. This script's only job
+   is to add .page-in to <html> at the moment the split fields begin
+   to part on that schedule (the parting starts at 30% of the slide
+   timeline, about half a second in), which arms the entrance
+   cascade so the page rises in as the opening clears. Without
+   scripting the class never arrives and the page simply shows,
+   fully readable. */
 (function(){
-  var intro = document.querySelector('.intro');
-  if(!intro || !intro.getAnimations) return;
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var anims = intro.getAnimations({subtree:true});
-  if(!anims.length) return;
-
-  var TOTAL = 1850;    /* longest intro timeline (field fade / hide) */
-  var CAP = 1340;      /* park point while loading: ~93% dissolved */
-  var MIN_END = 1100;  /* fastest allowed finish, from first frame */
-  var MIN_RAMP = 160;  /* shortest finishing stretch after load */
-  var FALLBACK = 6000; /* finish anyway if load somehow never fires */
-
-  var t0 = performance.now();
-  var loadAt = null;
-  if(document.readyState === 'complete'){
-    loadAt = t0;
-  }else{
-    window.addEventListener('load', function(){
-      if(loadAt === null) loadAt = performance.now();
-    });
-  }
   setTimeout(function(){
-    if(loadAt === null) loadAt = performance.now();
-  }, FALLBACK);
-
-  var i;
-  for(i = 0; i < anims.length; i++){ anims[i].pause(); }
-
-  var pageIn = false;
-  function setT(t){
-    for(var i = 0; i < anims.length; i++){ anims[i].currentTime = t; }
-    if(!pageIn && t >= 550){
-      pageIn = true;
-      document.documentElement.classList.add('page-in');
-    }
-  }
-
-  function frame(now){
-    var elapsed = now - t0;
-    var t;
-    if(loadAt === null){
-      t = Math.min(elapsed, CAP);
-    }else{
-      var L = loadAt - t0;
-      var beforeLoad = Math.min(L, CAP);
-      var finishAt = Math.max(L, MIN_END);
-      if(finishAt - L < MIN_RAMP) finishAt = L + MIN_RAMP;
-      if(elapsed <= L){
-        t = Math.min(elapsed, CAP);
-      }else if(elapsed >= finishAt){
-        t = TOTAL;
-      }else{
-        t = beforeLoad + (TOTAL - beforeLoad) * ((elapsed - L) / (finishAt - L));
-      }
-    }
-    setT(t);
-    if(t >= TOTAL){
-      intro.style.display = 'none';
-      return;
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
+    document.documentElement.classList.add('page-in');
+  }, 500);
 })();
 </script>
 
